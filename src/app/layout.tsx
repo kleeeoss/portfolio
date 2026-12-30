@@ -18,28 +18,30 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#08080a',
+  themeColor: '#0a0a0b',
 };
 
 export const metadata: Metadata = {
-  title: 'Garv Vaidya | Systems, Cloud Infrastructure & Applied AI Engineer',
+  title: 'Garv Vaidya — Systems, Cloud & Applied AI',
   description:
-    'Systems-focused engineer architecting hardened container sandboxes, distributed workflow engines, and disaggregated high-throughput vector search infrastructure. Pure-Go AST taint analysis, Google gVisor runsc isolation, and contract-first LLM orchestration.',
+    'Designing deterministic execution sandboxes, low-latency storage engines, and fault-tolerant orchestration planes. Creator of Lucid-CI, Ares, Leviathan, SyncNote, and Kestrel.',
   keywords: [
     'Garv Vaidya',
     'kleeeoss',
     'Systems Engineer',
     'Cloud Infrastructure',
+    'Applied AI',
     'Distributed Systems',
     'Lucid-CI',
     'Ares',
     'Leviathan',
     'SyncNote',
-    'gVisor runsc',
-    'Go Tree-sitter',
+    'Kestrel',
+    'gVisor',
+    'gRPC',
+    'HNSW',
     'Kubernetes',
-    'BLAS GEMV',
-    'Python',
+    'PostgreSQL RLS',
     'FastAPI',
   ],
   authors: [{ name: 'Garv Vaidya', url: 'https://github.com/kleeeoss' }],
@@ -47,17 +49,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://github.com/kleeeoss/portfolio',
-    title: 'Garv Vaidya | Systems, Cloud Infrastructure & Applied AI Engineer',
+    url: 'https://garvvaidya.vercel.app',
+    title: 'Garv Vaidya — Systems, Cloud & Applied AI',
     description:
-      'Architecting hardened container isolation sandboxes, distributed workflow engines, and disaggregated high-throughput vector search infrastructure.',
-    siteName: 'Garv Vaidya Portfolio',
+      'Designing deterministic execution sandboxes, low-latency storage engines, and fault-tolerant orchestration planes.',
+    siteName: 'Garv Vaidya',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Garv Vaidya | Systems, Cloud Infrastructure & Applied AI Engineer',
+    title: 'Garv Vaidya — Systems, Cloud & Applied AI',
     description:
-      'Hardcore systems engineering: pure-Go AST taint analysis, Google gVisor runsc sandboxing, disaggregated Kubernetes vector retrieval, Kahn DAG schedulers.',
+      'Deterministic sandboxes (gVisor), distributed gRPC/HNSW vector search, durable DAG orchestration, and RLS multi-tenant sync.',
     creator: '@Garv_Vaidya',
   },
   robots: {
@@ -72,12 +74,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark">
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans bg-[#08080a] text-[#f3f4f6] min-h-screen antialiased selection:bg-[#38bdf8]/20 selection:text-[#38bdf8]`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans bg-[#0a0a0b] text-[#ededef] min-h-screen antialiased selection:bg-[#ededef]/15 selection:text-[#ededef]`}
       >
         {children}
       </body>

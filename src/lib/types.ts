@@ -1,62 +1,54 @@
-export interface ProjectMetric {
-  label: string;
+export type FlagshipId = 'lucid-ci' | 'ares' | 'leviathan' | 'syncnote';
+
+export type TopSection =
+  | 'overview'
+  | 'systems'
+  | 'architecture'
+  | 'side-projects'
+  | 'profile'
+  | 'contact';
+
+export interface BenchmarkRow {
+  metric: string;
   value: string;
-  verified: boolean;
-  benchmarkContext?: string;
+  methodology: string;
 }
 
-export interface FlagshipProject {
+export interface FlagshipSystem {
+  id: FlagshipId;
+  index: string;
+  name: string;
+  subtitle: string;
+  shortSummary: string;
+  stripMetrics: [string, string, string];
+  architectureSummary: string;
+  designDecisions: string[];
+  benchmarks: BenchmarkRow[];
+  techStack: string[];
+  githubUrl: string;
+  deploymentScope: string;
+}
+
+export interface SideProject {
   id: string;
   name: string;
-  tagline: string;
+  category: string;
   description: string;
-  deploymentBadge: string;
+  techStack: string[];
   githubUrl: string;
   liveUrl?: string;
-  techStack: string[];
-  keyInvariants: string[];
-  metrics: ProjectMetric[];
-  highlights: string[];
+  highlight?: string;
 }
 
-export interface SecondaryProject {
-  id: string;
-  name: string;
-  domain: string;
-  description: string;
-  githubUrl: string;
-  techStack: string[];
-  architectureNotes: string;
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
-export interface EmpiricalInvariant {
-  id: string;
-  system: string;
-  evaluatedInvariant: string;
-  benchmarkMetric: string;
-  verificationMechanism: string;
-  status: 'VERIFIED' | 'NOMINAL';
-}
-
-export interface Certification {
+export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
   date: string;
-  credentialBadge: string;
-  verificationTopic: string;
-}
-
-export interface TerminalEntry {
-  id: string;
-  type: 'command' | 'output' | 'error' | 'system';
-  content: string;
-  timestamp: string;
-}
-
-export interface ToastMessage {
-  id: string;
-  title: string;
-  description?: string;
-  variant?: 'default' | 'success' | 'amber' | 'rose';
+  focus: string;
 }

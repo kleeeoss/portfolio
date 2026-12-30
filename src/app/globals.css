@@ -2,23 +2,20 @@
 
 @layer base {
   :root {
-    --canvas: #08080a;
-    --surface: #101114;
-    --surface-hover: #16181d;
-    --surface-elevated: #1a1c23;
-    --border-subtle: #1f2127;
-    --border-hover: #2e323b;
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --text-muted: #6b7280;
-    --accent-emerald: #10b981;
-    --accent-sky: #38bdf8;
-    --accent-amber: #f59e0b;
-    --accent-rose: #ef4444;
+    --bg-canvas: #0a0a0b;
+    --bg-surface: #111113;
+    --bg-surface-hover: #151518;
+    --bg-inset: #0d0d0f;
+    --border-hairline: #222226;
+    --border-strong: #34343b;
+    --text-primary: #ededef;
+    --text-secondary: #8a8a93;
+    --text-muted: #5a5a63;
+    --status-sage: #52a86c;
   }
 
   html {
-    background-color: var(--canvas);
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
     scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -28,83 +25,36 @@
   }
 
   body {
-    background-color: var(--canvas);
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
     overflow-x: hidden;
     min-height: 100vh;
   }
 
-  /* Custom subtle scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #08080a;
+    background: #0a0a0b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f2127;
-    border-radius: 9999px;
+    background: #222226;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2e323b;
+    background: #34343b;
   }
 
-  /* Focus ring accessibility */
   :focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 1px solid #ededef;
     outline-offset: 2px;
   }
 }
 
-/* Monospace font utility */
-.font-mono-code {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Glass panel */
-.glass-panel {
-  background: rgba(16, 17, 20, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* Subtle grid backdrop */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(31, 33, 39, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 33, 39, 0.35) 1px, transparent 1px);
-}
-
-/* Interactive spotlight container */
-.spotlight-card {
-  position: relative;
-  background-color: #101114;
-  border: 1px solid #1f2127;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.spotlight-card:hover {
-  border-color: #2e323b;
-}
-
-/* Terminal scanline subtle visual */
-.scanline {
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0) 50%,
-    rgba(0, 0, 0, 0.25) 50%,
-    rgba(0, 0, 0, 0.25)
-  );
-  background-size: 100% 4px;
-}
-
-/* Touch target floor for mobile */
 .touch-target {
   min-height: 44px;
-  min-width: 44px;
 }

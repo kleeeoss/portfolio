@@ -316,10 +316,10 @@ export function PortfolioShell() {
         )}
       </AnimatePresence>
 
-      {/* Desktop Asymmetric 2-Column Concept B Layout */}
-      <div className="max-w-[1440px] mx-auto lg:grid lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr] min-h-screen">
+      {/* Desktop Full-Viewport 2-Column Concept B Layout */}
+      <div className="w-full lg:grid lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr] 2xl:grid-cols-[400px_1fr] min-h-screen">
         {/* Sticky Left Identity & Navigation Rail (Desktop >= lg) */}
-        <aside className="hidden lg:flex flex-col justify-between sticky top-0 h-screen px-10 xl:px-12 py-12 border-r border-[#222226]">
+        <aside className="hidden lg:flex flex-col justify-between sticky top-0 h-screen px-8 xl:px-11 2xl:px-14 py-10 xl:py-12 border-r border-[#222226]">
           {/* Top Status + Bio */}
           <div className="space-y-10">
             <div className="flex items-center gap-2.5 text-xs text-[#8a8a93]">
@@ -389,7 +389,8 @@ export function PortfolioShell() {
         </aside>
 
         {/* Right Scrollable Main Canvas */}
-        <main className="px-4 sm:px-8 lg:px-14 xl:px-16 py-8 sm:py-10 lg:py-11 max-w-[920px] w-full">
+        <main className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-8 sm:py-10 lg:py-12">
+          <div className="max-w-[1160px] mx-auto w-full">
           {/* Mobile intro block on default overview */}
           {section === 'overview' && (
             <div className="lg:hidden mb-8 pb-6 border-b border-[#222226] space-y-3">
@@ -443,6 +444,7 @@ export function PortfolioShell() {
               {section === 'contact' && <ContactView />}
             </motion.div>
           </AnimatePresence>
+          </div>
         </main>
       </div>
     </div>

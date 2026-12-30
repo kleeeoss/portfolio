@@ -12,7 +12,7 @@ export function SystemSchematic({ id }: { id: FlagshipId }) {
       return (
         <svg
           viewBox="0 0 210 56"
-          className="w-44 sm:w-48 h-14 text-[#8a8a93] shrink-0"
+          className="w-44 sm:w-48 xl:w-56 h-14 text-[#8a8a93] shrink-0"
           fill="none"
           aria-hidden="true"
         >
@@ -41,7 +41,7 @@ export function SystemSchematic({ id }: { id: FlagshipId }) {
       return (
         <svg
           viewBox="0 0 210 64"
-          className="w-44 sm:w-48 h-16 text-[#8a8a93] shrink-0"
+          className="w-44 sm:w-48 xl:w-56 h-16 text-[#8a8a93] shrink-0"
           fill="none"
           aria-hidden="true"
         >
@@ -74,7 +74,7 @@ export function SystemSchematic({ id }: { id: FlagshipId }) {
       return (
         <svg
           viewBox="0 0 210 64"
-          className="w-44 sm:w-48 h-16 text-[#8a8a93] shrink-0"
+          className="w-44 sm:w-48 xl:w-56 h-16 text-[#8a8a93] shrink-0"
           fill="none"
           aria-hidden="true"
         >
@@ -100,7 +100,7 @@ export function SystemSchematic({ id }: { id: FlagshipId }) {
       return (
         <svg
           viewBox="0 0 210 64"
-          className="w-44 sm:w-48 h-16 text-[#8a8a93] shrink-0"
+          className="w-44 sm:w-48 xl:w-56 h-16 text-[#8a8a93] shrink-0"
           fill="none"
           aria-hidden="true"
         >

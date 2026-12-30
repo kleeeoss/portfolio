@@ -33,9 +33,9 @@ export function OverviewView({ onOpenSystem, onOpenArchitecture }: OverviewViewP
             <button
               type="button"
               onClick={() => onOpenSystem(sys.id)}
-              className="w-full text-left p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 cursor-pointer"
+              className="w-full text-left p-5 xl:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 cursor-pointer"
             >
-              <div className="space-y-1.5 max-w-md">
+              <div className="space-y-1.5 max-w-xl">
                 <div className="flex items-center gap-2.5">
                   <h2 className="text-lg font-medium tracking-tight text-[#ededef] group-hover:text-white transition-colors">
                     {sys.name}

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, RotateCcw } from 'lucide-react';
+import { Play, RotateCcw, ArrowRight } from 'lucide-react';
 
 type ScenarioId = 'taint' | 'injection' | 'clean';
 
@@ -232,8 +232,8 @@ export function LucidSimulator() {
         </pre>
       </div>
 
-      {/* 4-Stage Pipeline Flow (Vertical on mobile, Horizontal grid on desktop) */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+      {/* 4-Stage Pipeline Flow with Directional Connectors */}
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2">
         {current.steps.map((step, idx) => {
           const completed = activeStep >= idx;
           const isCurrent = activeStep === idx && isRunning;
@@ -244,31 +244,51 @@ export function LucidSimulator() {
             : 'border-[#34343b] bg-[#111113]';
 
           return (
-            <div
-              key={step.id}
-              className={`p-3 border transition-all duration-200 ${toneBorder} ${
-                isCurrent ? 'ring-1 ring-[#ededef]/40' : ''
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="text-[11px] font-mono text-[#ededef]">{step.label}</span>
-                <span className="text-[10px] font-mono tabular-nums text-[#8a8a93]">
-                  {completed ? step.latency : '—'}
-                </span>
+            <React.Fragment key={step.id}>
+              <div
+                className={`p-3.5 border transition-all duration-200 flex flex-col justify-between ${toneBorder} ${
+                  isCurrent ? 'ring-1 ring-[#ededef]/40' : ''
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[11px] font-mono text-[#ededef] whitespace-nowrap">
+                      {step.label}
+                    </span>
+                    <span className="text-[10px] font-mono tabular-nums text-[#8a8a93]">
+                      {completed ? step.latency : '—'}
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#5a5a63] mb-2.5">
+                    {step.engine}
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono uppercase tracking-wider">
+                  {!completed ? (
+                    <span className="text-[#5a5a63]">Pending</span>
+                  ) : step.outcome === 'block' ? (
+                    <span className="text-[#c45b5b]">Intercepted</span>
+                  ) : step.outcome === 'patch' ? (
+                    <span className="text-[#52a86c]">Patched</span>
+                  ) : (
+                    <span className="text-[#52a86c]">Isolated</span>
+                  )}
+                </div>
               </div>
-              <div className="text-[11px] font-mono text-[#5a5a63] mb-2">{step.engine}</div>
-              <div className="text-[10px] font-mono uppercase tracking-wider">
-                {!completed ? (
-                  <span className="text-[#5a5a63]">Pending</span>
-                ) : step.outcome === 'block' ? (
-                  <span className="text-[#c45b5b]">Intercepted</span>
-                ) : step.outcome === 'patch' ? (
-                  <span className="text-[#52a86c]">Patched</span>
-                ) : (
-                  <span className="text-[#52a86c]">Isolated</span>
-                )}
-              </div>
-            </div>
+
+              {idx < current.steps.length - 1 && (
+                <div
+                  className="hidden sm:flex items-center justify-center text-[#3f3f46]"
+                  aria-hidden="true"
+                >
+                  <ArrowRight
+                    className={`w-3.5 h-3.5 transition-colors ${
+                      activeStep > idx ? 'text-[#8a8a93]' : 'text-[#2a2a30]'
+                    }`}
+                  />
+                </div>
+              )}
+            </React.Fragment>
           );
         })}
       </div>
@@ -294,7 +314,7 @@ export function LucidSimulator() {
               activeStep >= idx ? 'opacity-100' : 'opacity-30'
             }`}
           >
-            <span className="text-[#5a5a63] shrink-0 w-28">{step.label}</span>
+            <span className="text-[#5a5a63] shrink-0 sm:w-36 whitespace-nowrap">{step.label}</span>
             <span className="text-[#b8b8c0] leading-relaxed">{step.detail}</span>
           </div>
         ))}

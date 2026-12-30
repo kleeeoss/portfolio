@@ -83,7 +83,7 @@ export function ContactView() {
   };
 
   return (
-    <div className="space-y-8 max-w-2xl">
+    <div className="space-y-8 max-w-3xl">
       {/* Header */}
       <div className="pb-5 border-b border-[#222226]">
         <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#5a5a63] mb-2">

@@ -78,21 +78,35 @@ export function SystemSchematic({ id }: { id: FlagshipId }) {
           fill="none"
           aria-hidden="true"
         >
-          {/* Left root node */}
-          <rect x="6" y="23" width="32" height="16" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
-          {/* Two middle-left parallel nodes */}
-          <rect x="60" y="7" width="34" height="15" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
-          <rect x="60" y="40" width="34" height="15" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
-          {/* Two middle-right merge/branch nodes */}
-          <rect x="116" y="16" width="34" height="15" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
-          <rect x="116" y="40" width="34" height="15" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
-          {/* Right sink node */}
-          <rect x="172" y="24" width="32" height="16" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
+          {/* Root DAG node */}
+          <rect x="4" y="20" width="44" height="24" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
+          <text x="26" y="35" textAnchor="middle" fill="#a1a1aa" fontSize="8.5" fontFamily="var(--font-geist-mono), monospace">
+            DAG
+          </text>
 
-          {/* Edges */}
-          <path d="M38 31 L60 15 M38 31 L60 47" stroke="#3f3f46" strokeWidth="1" />
-          <path d="M94 15 L116 23 M94 47 L116 23 M94 47 L116 47" stroke="#3f3f46" strokeWidth="1" />
-          <path d="M150 23 L172 32 M150 47 L172 32" stroke="#3f3f46" strokeWidth="1" />
+          {/* Fan-out branches */}
+          <path d="M48 32 L74 17 M48 32 L74 47" stroke="#3f3f46" strokeWidth="1" />
+
+          {/* Parallel execution / cache nodes */}
+          <rect x="74" y="7" width="56" height="20" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
+          <text x="102" y="20" textAnchor="middle" fill="#a1a1aa" fontSize="8.5" fontFamily="var(--font-geist-mono), monospace">
+            SQS / DLQ
+          </text>
+
+          <rect x="74" y="37" width="56" height="20" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
+          <text x="102" y="50" textAnchor="middle" fill="#a1a1aa" fontSize="8.5" fontFamily="var(--font-geist-mono), monospace">
+            Redis
+          </text>
+
+          {/* Merge branches */}
+          <path d="M130 17 L156 32 M130 47 L156 32" stroke="#3f3f46" strokeWidth="1" />
+          <polyline points="152,29 156,32 152,35" stroke="#3f3f46" strokeWidth="1" />
+
+          {/* Durable Event Log sink */}
+          <rect x="158" y="20" width="48" height="24" rx="2.5" stroke="#34343b" strokeWidth="1" fill="#0d0d0f" />
+          <text x="182" y="35" textAnchor="middle" fill="#a1a1aa" fontSize="8.5" fontFamily="var(--font-geist-mono), monospace">
+            PG Log
+          </text>
         </svg>
       );
 
